@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { Stop } from "@/data/stops";
 import "leaflet/dist/leaflet.css";
-
+function leafletApi(mod: typeof import("leaflet")) {
+  const wrapped = mod as typeof import("leaflet") & { default?: typeof import("leaflet") };
+  return typeof wrapped.map === "function" ? wrapped : wrapped.default ?? wrapped;
+}
 const STAR =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.7 9l6.3.6-4.8 4.2 1.5 6.1L12 16.8 6.3 19.9 7.8 13.8 3 9.6 9.3 9z"/></svg>';
 
@@ -33,7 +36,7 @@ export function StopMap({
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const L = await import("leaflet");
+      const L = leafletApi(await import("leaflet"));
       if (cancelled || !el.current || mapRef.current) return;
       const map = L.map(el.current, { zoomControl: true }).setView([43.7, -79.4], 8);
       L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
