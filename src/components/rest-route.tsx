@@ -710,7 +710,7 @@ export function RestRouteApp() {
                 </button>
               </p>
             </aside>
-            <section className="h-72 overflow-hidden lg:h-auto lg:min-h-0">
+            <section className="relative order-1 h-80 min-h-80 w-full overflow-hidden lg:order-2 lg:h-[70vh]">
               <StopMap
                 stops={visible}
                 selectedId={selectedId}
