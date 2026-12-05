@@ -566,7 +566,7 @@ export function RestRouteApp() {
           ) : null}
 
           <div className="grid lg:min-h-0 lg:flex-1 lg:grid-cols-[26rem_1fr]">
-            <aside className="border-line bg-paper lg:min-h-0 lg:overflow-y-auto lg:border-r">
+            <aside className="border-line bg-paper lg:min-h-0 order-2 lg:overflow-y-auto lg:border-r bg-paper">
               <div className="flex items-center justify-between px-4 py-3">
                 <h2 className="font-bold">Rest stops</h2>
                 <span className="text-sm text-muted">{visible.length} results</span>
